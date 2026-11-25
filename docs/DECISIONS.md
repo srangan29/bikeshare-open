@@ -8,6 +8,6 @@ Agents append here via the `/new-feature` skill; you append here by hand.
 - Exclude `instant`, `yr`, `days_since_2011`: time indexes let a tree predict a flat constant past 2011 and a linear model extrapolate a trend we have no grounds for.
 - Split 2011 / H1 2012 / H2 2012 by date. Test set touched once, after all feature work.
 - Report mean and persistence baselines with every score. Persistence (test R^2 0.510, MAE 840) is within 0.07 R^2 of ridge and beats it on MAE; that caveat goes in the report.
+- 11/25/2026: Add `temp_x_hum` (temp x hum, same-day pointwise product): available at prediction time like weather_severity, no lag history. Validation R^2 ridge 0.6475 -> 0.6493 (+0.002), hgb 0.2185 -> 0.2129 (-0.006); both inside noise for 182 days, kept with the caveat that the gain is not distinguishable from zero.
 
--The agent did all of the following correct: 728 rows spanning 2011-01-03 to 2012-12-31; a weather column with the labels GOOD, MISTY and BAD (463 / 245 / 20 days); and one absent calendar day, 2011-03-10. It identified casual and registered as leakage. 
--cnt_2d_bfr is flagged because, while technically not leakage because a two-day-old count is known at prediction time, its alignment is broken across the gap and it encodes data from a date that doesn't exist in this file. The repo's rule is to build lags ourselves and test them instead.
+

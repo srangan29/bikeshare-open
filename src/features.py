@@ -68,6 +68,12 @@ def build_features(df: pd.DataFrame) -> pd.DataFrame:
     # --- Weather: measured same-day, available to a forecaster ----------
     out["weather_severity"] = encode_weather(out.weather)
 
+    # Temperature-humidity interaction. Rides drop on days that are both
+    # hot and humid; a linear model cannot express that from temp and hum
+    # alone. Pointwise same-day product, like weather_severity, so it is
+    # available to a forecaster at prediction time and cannot leak.
+    out["temp_x_hum"] = out.temp * out.hum
+
     # --- Lagged target: past values only. shift(1) is the whole ballgame;
     # without it, cnt_roll_7 would contain today's count. -----------------
     # If you add a longer lag, raise LAG_WARMUP in src/config.py.
