@@ -9,5 +9,4 @@ Agents append here via the `/new-feature` skill; you append here by hand.
 - Split 2011 / H1 2012 / H2 2012 by date. Test set touched once, after all feature work.
 - Report mean and persistence baselines with every score. Persistence (test R^2 0.510, MAE 840) is within 0.07 R^2 of ridge and beats it on MAE; that caveat goes in the report.
 - 11/25/2026: Add `temp_x_hum` (temp x hum, same-day pointwise product): available at prediction time like weather_severity, no lag history. Validation R^2 ridge 0.6475 -> 0.6493 (+0.002), hgb 0.2185 -> 0.2129 (-0.006); both inside noise for 182 days, kept with the caveat that the gain is not distinguishable from zero.
-
-
+-Tested log1p target transformation on the validation set; rejected it because it did not improve HGB performance and substantially degraded Ridge performance.
